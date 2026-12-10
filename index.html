@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mus — скоро тут будет очень весело</title>
+  <meta name="description" content="Игрушки, развивающие материалы и другие полезные предметы по мотивам произведений искусства и культуры для малышей и их взрослых. Скоро запуск — а пока следите за нами в Telegram и Instagram: @musmuseorum.">
+  <meta name="theme-color" content="#ECF0E9">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Share image. Social scrapers need absolute URLs. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://musmuseorum.ru/">
+  <meta property="og:site_name" content="mus">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="mus — скоро тут будет очень весело">
+  <meta property="og:description" content="Игрушки по мотивам произведений искусства для малышей и их взрослых. А пока за нами можно следить в соцсетях: @musmuseorum.">
+  <meta property="og:image" content="https://musmuseorum.ru/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Рисунок мышки и надпись «скоро тут будет очень весело»">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="mus — скоро тут будет очень весело">
+  <meta name="twitter:description" content="Игрушки по мотивам произведений искусства для малышей и их взрослых.">
+  <meta name="twitter:image" content="https://musmuseorum.ru/images/share.jpg">
+
+  <link rel="preload" href="fonts/Dani-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/OldStandardTT-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+
+  <style>
+    /* Figma: mus / "under construction" (node 391:423).
+       Tokens and type copied from the main site's css/base.css so this
+       folder stands on its own. */
+
+    /* Dani has TrueType outlines, so the fallback file is .ttf with
+       format("truetype"); woff2 is the same font, compressed. */
+    @font-face {
+      font-family: "Dani";
+      src: url("fonts/Dani-Regular.woff2") format("woff2"),
+           url("fonts/Dani-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* Old Standard TT, self-hosted (Google Fonts can be slow or blocked in
+       Russia). Google's own subsets; the browser loads only the ones the
+       page's characters need. */
+    @font-face {
+      font-family: "Old Standard TT";
+      src: url("fonts/OldStandardTT-cyrillic-ext.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+      unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+    }
+    @font-face {
+      font-family: "Old Standard TT";
+      src: url("fonts/OldStandardTT-cyrillic.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+    @font-face {
+      font-family: "Old Standard TT";
+      src: url("fonts/OldStandardTT-latin-ext.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: "Old Standard TT";
+      src: url("fonts/OldStandardTT-latin.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    :root {
+      --red:        #CE153B;
+      --gray-green: #ECF0E9;
+
+      --page-surface: var(--gray-green);
+      --page-ink:     var(--red);
+
+      /* If Dani can't load, fall back to the brand serif, then system serifs */
+      --font-display: "Dani", "Old Standard TT", Georgia, "Times New Roman", serif;
+      --font-serif:   "Old Standard TT", Georgia, serif;
+
+      --page-width:  1280px;
+      --page-margin:   96px;
+      --grid-gutter:   16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body, h1, p, figure { margin: 0; }
+
+    img { display: block; max-width: 100%; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      background: var(--page-surface);
+      color: var(--page-ink);
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 125%;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+
+    :focus-visible {
+      outline: 2px solid var(--page-ink);
+      outline-offset: 4px;
+    }
+
+    /* 1280 frame, 96 margins, six columns, 16 gutter */
+    .page {
+      max-width: var(--page-width);
+      margin-inline: auto;
+      padding: 36px var(--page-margin) 96px;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      column-gap: var(--grid-gutter);
+    }
+
+    .logo {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: 96px;
+      height: 56px;
+    }
+
+    /* H1 — Dani 32 / 125%, 1% */
+    .title {
+      grid-column: 3 / 5;
+      margin-top: 56px;
+      margin-bottom: 40px;      /* heading → image + text block */
+      font-family: var(--font-display);
+      font-size: 32px;
+      line-height: 125%;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      font-feature-settings: "calt" 1, "liga" 1;  /* Dani swaps letter forms */
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    /* Columns 2–3: 352 box, mascot 306 × 406 centred in it */
+    .mascot {
+      grid-column: 2 / 4;
+      display: flex;
+      justify-content: center;
+    }
+
+    .mascot img {
+      width: 87%;               /* 306 / 352 */
+      max-width: 306px;
+      height: auto;
+      aspect-ratio: 306 / 406;
+      object-fit: contain;
+      transform: scaleX(-1);    /* the Figma layer is mirrored */
+    }
+
+    /* Columns 4–5, vertically centred on the mascot */
+    .text {
+      grid-column: 4 / 6;
+      align-self: center;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Narrow windows: below the size where two columns hold the 28px text,
+       stack everything in one centred column. */
+    @media (max-width: 880px) {
+      .page {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        padding: 32px 24px 64px;
+        text-align: center;
+      }
+
+      .logo, .title, .mascot, .text { grid-column: 1; }
+
+      .title { max-width: 352px; margin-top: 48px; margin-bottom: 0; }
+
+      .mascot { margin-top: 48px; width: min(306px, 72vw); }
+      .mascot img { width: 100%; }
+
+      .text { margin-top: 48px; max-width: 352px; gap: 32px; align-items: center; }
+    }
+
+    @media (max-width: 400px) {
+      body { font-size: 24px; }
+      .title { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <img class="logo" src="images/logo.svg" width="96" height="56" alt="mus">
+
+    <h1 class="title">скоро тут будет очень весело</h1>
+
+    <figure class="mascot" aria-hidden="true">
+      <img src="images/mascot.png" width="306" height="406" alt="">
+    </figure>
+
+    <div class="text">
+      <p>А пока за нами можно следить в соцсетях:</p>
+      <div class="links">
+        <p>TG: <a href="https://t.me/musmuseorum" rel="noopener">@musmuseorum</a></p>
+        <p>IG: <a href="https://www.instagram.com/musmuseorum/" rel="noopener">@musmuseorum</a></p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
